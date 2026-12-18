@@ -27,7 +27,10 @@ function EditEmployee(props) {
           <Modal.Title>Update Employee</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <form id='editmodal' className="w-full max-w-sm">
+          <form id='editmodal' className="w-full max-w-sm" onSubmit={(e)=>{
+                e.preventDefault()
+                props.updateEmployee(props.id,name,role)
+          }}>
                 <div className="md:flex md:items-center mb-6">
                     <div className="md:w-1/3">
                     <label className="block text-gray-500 font-bold md:text-right mb-1 md:mb-0 pr-4" for="name">

@@ -11,7 +11,7 @@ function Employee(props){
       <p class="text-lg font-semibold text-black">{props.name}</p>
       <p class="font-medium text-gray-500">{props.role}</p>
     </div>
-     <EditEmployee name={props.name} role={props.role}/>
+   {props.editEmployee}
    
   </div>
 </div>
