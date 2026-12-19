@@ -2,7 +2,7 @@ import EditEmployee from "./EditEmployee"
 
 function Employee(props){
     return (
- <div className="min-w-[350px] max-w-[350px] flex flex-col bg-white gap-2 m-2 p-8 rounded-xl border-solid shadow-xl sm:flex-row sm:items-center sm:gap-6 sm:py-4 ...">
+ <div className="min-w-[350px] max-w-[350px] flex flex-col bg-white gap-2 m-2 p-8 rounded-xl border-solid shadow-xl sm:flex-row sm:items-center sm:gap-6 sm:py-4">
   <img 
   className="object-cover h-[100px] w-[100px] mx-auto block h-24 rounded-full sm:mx-0 sm:shrink-0"
    src={props.img} alt="woman's face"

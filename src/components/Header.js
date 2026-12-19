@@ -1,34 +1,49 @@
+import { href, NavLink } from "react-router";
 export default function Header(props) {
+    const navigation = [
+        {
+            name: 'Employees', href:'/Employees'
+        },
+        {
+            name:'Customers', href:'/Customers'
+        },
+        {
+            name:'Dictionary', href:'/dictionary'
+        }
+    ]
   return (
     <>
       <nav className="sticky top-0 z-50 w-full h-16 bg-gray-800/95 backdrop-blur-md border-b border-gray-700 px-6 flex items-center justify-between gap-4 shadow-sm">
         {/* Left: Brand & Links */}
         <div className="flex items-center gap-8">
-          <a href="/" className="text-xl font-bold text-white tracking-tight">
+             <NavLink to="/" className="text-xl font-bold text-white tracking-tight">
             easy<span className="text-indigo-400">Retail</span>
-          </a>
+          </NavLink>
+       {navigation.map((item) => (
+            <NavLink
+                key={item.name}
+                to={item.href}
+                className={({ isActive }) => {
+                
+                return(
+                        'no-underline px-3 py-2 rounded-md transition-colors ' + 
+                        (isActive 
+                            ? "text-gray-300 bg-gray-900 text-white"
+                            : "text-gray-300 hover:bg-gray-900 hover:text-indigo-400"
+                        )
+                ) 
+                   
+              
+                }}
+            >
+                {item.name}
+            </NavLink>
+        ))}
 
-          <div className="hidden md:flex items-center gap-4 text-sm font-medium">
-            <a
-              href="#home"
-              className="no-underline px-3 py-2 text-gray-300 rounded-md hover:bg-gray-900 hover:text-indigo-400 transition-colors"
-            >
-              Home
-            </a>
-            <a
-              href="#products"
-              className="no-underline px-3 py-2 text-gray-300 rounded-md hover:bg-gray-900 hover:text-indigo-400 transition-colors"
-            >
-              Products
-            </a>
-            <a
-              href="#about"
-              className="no-underline px-3 py-2 text-gray-300 rounded-md hover:bg-gray-900 hover:text-indigo-400 transition-colors"
-            >
-              About
-            </a>
-          </div>
+         
+
         </div>
+
 
         {/* Right: Search Bar & Profile Image */}
         <div className="flex items-center gap-4">
@@ -62,14 +77,16 @@ export default function Header(props) {
             <img
               src="https://unsplash.com"
               alt="User profile"
-              className="w-9 h-9 rounded-full object-cover border border-gray-600 hover:opacity-90 transition-opacity"
+              className="w-9 h-9 rounded-full object-cover text-white border border-gray-600 hover:opacity-90 transition-opacity"
             />
             <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-gray-800 rounded-full"></span>
           </button>
         </div>
       </nav>
-
-      {props.children}
+      <div className="bg-gray-300">
+         <div className="max-w-7xl mx-auto min-h-screen px-2 py-2">{props.children}</div>
+      </div>
+      
     </>
   );
 }
